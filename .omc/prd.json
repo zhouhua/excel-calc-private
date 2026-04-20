@@ -1,0 +1,91 @@
+{
+  "projectName": "Excel累加值查询应用",
+  "description": "一个纯前端应用，用于上传Excel文件，选择工作表和列，输入阈值数字，返回累加值首次超过阈值的行内容",
+  "techStack": ["Vite", "React", "TypeScript", "shadcn/ui", "xlsx"],
+  "stories": [
+    {
+      "id": "US-001",
+      "title": "项目初始化和基础配置",
+      "description": "使用 Vite + React + TypeScript 创建项目，配置 shadcn/ui",
+      "priority": 1,
+      "passes": true,
+      "acceptanceCriteria": [
+        "项目使用 Vite 创建，包含 React 和 TypeScript 配置",
+        "shadcn/ui 已安装并正确配置（包含 tailwind.css, components.json）",
+        "项目可以成功运行 npm run dev",
+        "项目可以成功构建 npm run build",
+        "存在 package.json 且包含必要的依赖（react, vite, tailwindcss, shadcn 相关包）"
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "Excel文件上传功能",
+      "description": "实现Excel文件上传组件，支持.xlsx和.xls格式",
+      "priority": 2,
+      "passes": true,
+      "acceptanceCriteria": [
+        "安装并配置 xlsx 库用于解析 Excel 文件",
+        "创建文件上传组件，使用 shadcn/ui 的 Button 和 Input 组件",
+        "上传组件支持 .xlsx 和 .xls 文件格式验证",
+        "成功上传后能够解析 Excel 文件并提取所有工作表名称",
+        "文件上传失败时显示友好的错误提示"
+      ]
+    },
+    {
+      "id": "US-003",
+      "title": "工作表和列选择功能",
+      "description": "实现工作表选择下拉框和列选择下拉框",
+      "priority": 3,
+      "passes": true,
+      "acceptanceCriteria": [
+        "使用 shadcn/ui 的 Select 组件创建工作表选择器",
+        "工作表选择器显示所有可用的工作表名称",
+        "选择工作表后，列选择器显示该工作表的所有列名（第一行作为列名）",
+        "使用 shadcn/ui 的 Select 组件创建列选择器",
+        "列选择器只显示数值类型的列（或所有列，由用户选择）"
+      ]
+    },
+    {
+      "id": "US-004",
+      "title": "阈值输入和计算功能",
+      "description": "实现阈值数字输入框和累加值计算逻辑",
+      "priority": 4,
+      "passes": true,
+      "acceptanceCriteria": [
+        "使用 shadcn/ui 的 Input 组件创建数字输入框",
+        "输入框只接受数字类型输入",
+        "实现累加值计算逻辑：从第一行开始累加选定列的值",
+        "找到累加值首次大于输入阈值的行",
+        "如果所有行累加后仍未超过阈值，显示相应提示"
+      ]
+    },
+    {
+      "id": "US-005",
+      "title": "结果展示功能",
+      "description": "展示找到的行的完整内容",
+      "priority": 5,
+      "passes": true,
+      "acceptanceCriteria": [
+        "使用 shadcn/ui 的 Card 或 Table 组件展示结果",
+        "显示找到的行号（从1开始计数）",
+        "显示该行的所有列数据",
+        "显示当前累加值",
+        "结果展示清晰易读，包含列名和对应值"
+      ]
+    },
+    {
+      "id": "US-006",
+      "title": "UI/UX优化和响应式设计",
+      "description": "优化用户界面，确保良好的用户体验和响应式布局",
+      "priority": 6,
+      "passes": true,
+      "acceptanceCriteria": [
+        "整体布局使用 shadcn/ui 组件保持一致的设计风格",
+        "页面在桌面和移动设备上都能正常显示（响应式设计）",
+        "添加加载状态指示器（处理大文件时）",
+        "所有交互都有适当的视觉反馈",
+        "错误提示使用 shadcn/ui 的 Alert 或 Toast 组件"
+      ]
+    }
+  ]
+}

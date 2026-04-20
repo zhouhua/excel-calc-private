@@ -1,0 +1,40 @@
+# Ralph Progress Log - Excel累加值查询应用
+
+## 迭代 1 开始时间: 2026-04-18
+
+### 任务概述
+创建一个纯前端应用，功能是上传Excel文件，选择工作表和列，输入阈值数字，返回累加值首次超过阈值的行内容。
+技术栈：Vite + React + TypeScript + shadcn/ui
+
+### PRD 状态
+- 已创建 prd.json，包含 6 个用户故事
+- 当前焦点：US-001 项目初始化和基础配置
+
+### 学习和发现
+- Vite 项目使用 npm create vite@latest 快速初始化
+- shadcn/ui 使用 Tailwind CSS v4 和 @tailwindcss/postcss
+- 所有 shadcn/ui 组件已安装：Button, Input, Select, Card, Alert
+- xlsx 库用于解析 Excel 文件，使用 XLSX.read() 和 sheet_to_json()
+- 累加计算逻辑：从第二行开始（第一行是列名），逐行累加直到超过阈值
+
+### 文件变更
+**US-001 完成**
+- 创建项目配置：package.json, vite.config.ts, tsconfig.json, tailwind.config.js, components.json
+- 创建源文件：src/main.tsx, src/App.tsx, src/index.css
+- 创建 UI 组件：src/components/ui/{button,input,select,card,alert}.tsx
+- 安装依赖：react, vite, tailwindcss, @radix-ui/react-select, lucide-react 等
+
+**US-002 完成**
+- 创建 src/components/ExcelUploader.tsx
+- 安装 xlsx 库 (v0.18.5)
+- 实现文件上传、格式验证、Excel 解析功能
+
+**US-003, US-004, US-005, US-006 完成**
+- 更新 src/App.tsx 实现完整功能流程
+- 工作表选择器（Select 组件）
+- 列选择器（Select 组件）
+- 阈值输入框（Input type="number"）
+- 累加计算逻辑（从第一行数据开始累加）
+- 结果展示（Card 组件，显示行号、累加值、行数据）
+- 响应式布局（min-h-screen, max-w-4xl, flex, grid）
+- 错误处理（Alert 组件）
