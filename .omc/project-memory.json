@@ -132,8 +132,8 @@
   "hotPaths": [
     {
       "path": "package.json",
-      "accessCount": 2,
-      "lastAccessed": 1776701576304,
+      "accessCount": 3,
+      "lastAccessed": 1776701913365,
       "type": "file"
     },
     {

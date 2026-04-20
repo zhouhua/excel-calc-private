@@ -17,6 +17,9 @@ dist-ssr
 /out/
 next-env.d.ts
 
+# pnpm
+pnpm-lock.yaml
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
